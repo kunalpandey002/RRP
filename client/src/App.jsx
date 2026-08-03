@@ -11,7 +11,7 @@ import SearchTrain from "./pages/SearchTrain";
 import BookTicket from "./pages/BookTicket";
 import MyBookings from "./pages/MyBookings";
 import AIChat from "./components/AIChat";
-import PreLoader from "./components/PreLoader";
+import Preloader from "./components/Preloader";
 import Background from "./components/Background";
 import AIAssistant from "./pages/user/AIAssistant";
 import RailwayMap from "./pages/user/RailwayMap";
@@ -56,7 +56,7 @@ function App() {
   }, []);
 
   if (loading) {
-    return <PreLoader />;
+    return <Preloader />;
   }
 
   return (
