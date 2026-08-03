@@ -1,0 +1,643 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+/* background:#edf4ff; */
+overflow-x:hidden;
+color:#0f172a;
+}
+
+.booking-page{
+width:100%;
+min-height:100vh;
+padding:110px 5% 70px;
+display:flex;
+justify-content:center;
+align-items:center;
+/* background:
+radial-gradient(circle at top left,rgba(37,99,235,.10),transparent 30%),
+radial-gradient(circle at bottom right,rgba(56,189,248,.12),transparent 35%),
+linear-gradient(135deg,#edf4ff,#f8fbff,#eef5ff); */
+}
+
+.booking-container{
+width:100%;
+max-width:1400px;
+display:grid;
+grid-template-columns:1.15fr .85fr;
+border-radius:32px;
+overflow:hidden;
+background:#000d5c;
+box-shadow:0 25px 60px rgba(15,23,42,.10);
+border:1px solid #dbeafe;
+animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/*================ LEFT PANEL ================*/
+
+.booking-left{
+position:relative;
+overflow:hidden;
+padding:60px;
+background: linear-gradient(135deg, #f6f7f9, #abc3ff);
+}
+
+/*================ PREMIUM SHAPES ================*/
+
+.blob1,
+.blob2,
+.blob3,
+.blob4{
+position:absolute;
+border-radius:50%;
+pointer-events:none;
+z-index:0;
+}
+
+.blob1{
+width:320px;
+height:320px;
+top:-170px;
+left:-120px;
+background:rgba(37,99,235,.06);
+}
+
+.blob2{
+width:260px;
+height:260px;
+bottom:-120px;
+right:-80px;
+background:rgba(56,189,248,.08);
+}
+
+.blob3{
+width:90px;
+height:90px;
+top:70px;
+right:90px;
+background:rgba(37,99,235,.08);
+}
+
+.blob4{
+width:140px;
+height:140px;
+bottom:90px;
+left:60px;
+background:rgba(59,130,246,.05);
+}
+
+.booking-title,
+.booking-form{
+position:relative;
+z-index:2;
+}
+
+.booking-title{
+margin-bottom:40px;
+}
+
+.booking-title h1{
+font-size:44px;
+font-weight:800;
+color:#0f172a;
+margin-bottom:12px;
+line-height:1.2;
+}
+
+.booking-title p{
+font-size:16px;
+line-height:1.8;
+color:#64748b;
+max-width:520px;
+}
+/*================ FORM ================*/
+
+.booking-form{
+display:flex;
+flex-direction:column;
+gap:24px;
+}
+
+.form-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+height:90px;
+}
+
+.input-group label{
+font-size:15px;
+font-weight:600;
+color:#334155;
+margin-bottom:10px;
+
+}
+
+.input-group input,
+.input-group select{
+width:100%;
+height:60px;
+padding:0 20px;
+border:1px solid #dbeafe;
+border-radius:16px;
+background:#f8fbff;
+font-size:15px;
+color:#0f172a;
+outline:none;
+transition:.35s;
+}
+
+.input-group input::placeholder{
+color:#94a3b8;
+}
+
+.input-group input:hover,
+.input-group select:hover{
+border-color:#3b82f6;
+background:#fff;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+background:#fff;
+border-color:#2563eb;
+box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/*================ BUTTON ================*/
+
+.booking-form button{
+margin-top:10px;
+height:60px;
+border:none;
+border-radius:16px;
+cursor:pointer;
+font-size:17px;
+font-weight:700;
+color:#fff;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+box-shadow:0 18px 35px rgba(37,99,235,.22);
+transition:.35s;
+}
+
+.booking-form button:hover{
+transform:translateY(-4px);
+box-shadow:0 25px 45px rgba(37,99,235,.30);
+}
+
+.booking-form button:active{
+transform:scale(.98);
+}
+
+.booking-form button:focus{
+outline:none;
+box-shadow:0 0 0 4px rgba(37,99,235,.18);
+}
+
+/*================ INPUT ICON EFFECT ================*/
+
+.input-group{
+position:relative;
+}
+
+.input-group::after{
+content:"";
+position:absolute;
+left:0;
+bottom:0;
+width:0;
+height:2px;
+background:linear-gradient(90deg,#2563eb,#38bdf8);
+transition:.35s;
+}
+
+.input-group:focus-within::after{
+width:100%;
+}
+
+/*================ SMALL ANIMATION ================*/
+
+.input-group input,
+.input-group select,
+.booking-form button{
+transition:all .35s ease;
+}
+/*================ RIGHT PANEL ================*/
+
+.booking-right{
+position:relative;
+overflow:hidden;
+padding:50px 40px;
+background:linear-gradient(180deg,#0f172a,#1e3a8a,#2563eb);
+display:flex;
+flex-direction:column;
+gap:28px;
+isolation:isolate;
+}
+
+/*================ PREMIUM BACKGROUND ================*/
+
+.booking-right::before{
+content:"";
+position:absolute;
+width:420px;
+height:420px;
+border-radius:50%;
+background:rgba(255,255,255,.06);
+top:-180px;
+right:-120px;
+z-index:-1;
+}
+
+.booking-right::after{
+content:"";
+position:absolute;
+width:280px;
+height:280px;
+border-radius:50%;
+background:rgba(56,189,248,.10);
+bottom:-120px;
+left:-80px;
+z-index:-1;
+}
+
+/*================ SUMMARY CARD ================*/
+
+.summary-card{
+position:relative;
+overflow:hidden;
+padding:28px;
+border-radius:22px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.18);
+box-shadow:0 18px 40px rgba(0,0,0,.18);
+transition:.35s;
+}
+
+.summary-card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,.16);
+}
+
+.summary-header{
+margin-bottom:22px;
+}
+
+.summary-header h2{
+font-size:28px;
+font-weight:700;
+color:#fff;
+margin-bottom:8px;
+}
+
+.summary-header p{
+font-size:15px;
+line-height:1.7;
+color:rgba(255,255,255,.75);
+}
+
+/*================ SUMMARY ITEMS ================*/
+
+.summary-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 0;
+border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.summary-item:last-child{
+border-bottom:none;
+padding-bottom:0;
+}
+
+.summary-item span{
+font-size:15px;
+font-weight:600;
+color:rgba(255,255,255,.75);
+}
+
+.summary-item strong{
+font-size:16px;
+font-weight:700;
+color:#fff;
+text-align:right;
+max-width:180px;
+word-break:break-word;
+}
+
+/*================ INFO CARD ================*/
+
+.info-card{
+position:relative;
+overflow:hidden;
+padding:24px;
+border-radius:22px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,.16);
+transition:.35s;
+}
+
+.info-card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,.14);
+}
+
+.info-card h3{
+font-size:22px;
+font-weight:700;
+color:#fff;
+margin-bottom:18px;
+}
+
+.info-card ul{
+list-style:none;
+}
+
+.info-card li{
+display:flex;
+align-items:flex-start;
+gap:10px;
+padding:12px 0;
+font-size:15px;
+font-weight:500;
+color:rgba(255,255,255,.88);
+border-bottom:1px dashed rgba(255,255,255,.15);
+line-height:1.6;
+}
+
+.info-card li:last-child{
+border-bottom:none;
+}
+
+/*================ DECORATION =================*/
+
+.summary-card::before,
+.info-card::before{
+content:"";
+position:absolute;
+top:-70px;
+right:-70px;
+width:150px;
+height:150px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+}
+
+.summary-card::after{
+content:"";
+position:absolute;
+left:20px;
+bottom:18px;
+width:10px;
+height:10px;
+border-radius:50%;
+background:#38bdf8;
+box-shadow:
+25px -12px 0 rgba(255,255,255,.25),
+52px 8px 0 rgba(255,255,255,.18),
+80px -8px 0 rgba(255,255,255,.15);
+}
+/*================ RESPONSIVE - LAPTOP =================*/
+
+@media(max-width:1200px){
+
+.booking-page{
+padding:100px 30px 60px;
+}
+
+.booking-container{
+grid-template-columns:1fr;
+max-width:900px;
+}
+
+.booking-left{
+padding:45px;
+}
+
+.booking-right{
+padding:40px;
+}
+
+.booking-title h1{
+font-size:38px;
+}
+
+.summary-header h2{
+font-size:26px;
+}
+
+}
+
+/*================ RESPONSIVE - TABLET =================*/
+
+@media(max-width:768px){
+
+.booking-page{
+padding:90px 20px 50px;
+}
+
+.booking-container{
+border-radius:24px;
+}
+
+.booking-left,
+.booking-right{
+padding:25px;
+}
+
+.booking-title{
+margin-bottom:30px;
+}
+
+.booking-title h1{
+font-size:30px;
+}
+
+.booking-title p{
+font-size:15px;
+}
+
+.form-row{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.summary-card,
+.info-card{
+padding:22px;
+}
+
+.summary-item{
+flex-direction:column;
+align-items:flex-start;
+gap:8px;
+}
+
+.summary-item strong{
+max-width:100%;
+text-align:left;
+}
+
+.info-card h3{
+font-size:20px;
+}
+
+}
+
+/*================ RESPONSIVE - MOBILE =================*/
+
+@media(max-width:480px){
+
+.booking-page{
+padding:80px 15px 40px;
+}
+
+.booking-container{
+border-radius:20px;
+}
+
+.booking-left,
+.booking-right{
+padding:18px;
+}
+
+.booking-title h1{
+font-size:26px;
+line-height:1.3;
+}
+
+.booking-title p{
+font-size:14px;
+}
+
+.input-group label{
+font-size:14px;
+}
+
+.input-group input,
+.input-group select{
+height:52px;
+font-size:14px;
+padding:0 15px;
+}
+
+.booking-form button{
+height:52px;
+font-size:15px;
+}
+
+.summary-card,
+.info-card{
+padding:18px;
+border-radius:18px;
+}
+
+.summary-header h2{
+font-size:22px;
+}
+
+.summary-header p{
+font-size:14px;
+}
+
+.summary-item span,
+.summary-item strong{
+font-size:14px;
+}
+
+.info-card h3{
+font-size:18px;
+}
+
+.info-card li{
+font-size:14px;
+line-height:1.5;
+}
+
+}
+
+/*================ LARGE SCREEN =================*/
+
+@media(min-width:1600px){
+
+.booking-container{
+max-width:1500px;
+}
+
+.booking-left{
+padding:70px;
+}
+
+.booking-right{
+padding:55px;
+}
+
+.booking-title h1{
+font-size:50px;
+}
+
+}
+
+/*================ SCROLLBAR =================*/
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#eef4ff;
+}
+
+::-webkit-scrollbar-thumb{
+background:#2563eb;
+border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#1d4ed8;
+}
+
+/*================ SELECTION =================*/
+
+::selection{
+background:#2563eb;
+color:#fff;
+}
+
+/*================ GLOBAL TRANSITION =================*/
+
+.booking-container,
+.booking-left,
+.booking-right,
+.summary-card,
+.info-card,
+.booking-form button,
+.input-group input,
+.input-group select{
+transition:.35s ease;
+}

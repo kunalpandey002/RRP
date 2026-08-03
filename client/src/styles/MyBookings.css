@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    color:#0f172a;
+}
+
+.my-bookings{
+    width:100%;
+    min-height:100vh;
+    padding:110px 6% 70px;
+}
+
+.my-bookings h2{
+    text-align:center;
+    font-size:44px;
+    font-weight:800;
+    color:#ffffff;
+    margin-bottom:45px;
+    letter-spacing:.5px;
+}
+
+.no-booking{
+    max-width:800px;
+    margin:40px auto;
+    padding:70px 20px;
+    text-align:center;
+    background:#fff;
+    border-radius:24px;
+    font-size:22px;
+    font-weight:600;
+    color:#64748b;
+    border:1px solid #e5e7eb;
+    box-shadow:0 15px 35px rgba(15,23,42,.08);
+}
+
+/*================ BOOKING CARD ================*/
+
+.booking-card{
+    max-width:1200px;
+    margin:0 auto 35px;
+    background:#ffffff !important;
+    border-radius:24px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 18px 40px rgba(15,23,42,.08);
+    overflow:hidden;
+    transition:.35s;
+    position:relative;
+    isolation:isolate;
+}
+
+.booking-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:5px;
+    background:linear-gradient(90deg,#2563eb,#38bdf8,#14b8a6);
+    z-index:2;
+}
+
+.booking-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 50px rgba(37,99,235,.18);
+}
+
+/*================ HEADER ================*/
+
+.booking-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:28px 35px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:#fff;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.booking-header h3{
+    font-size:30px;
+    font-weight:700;
+}
+
+.status{
+    padding:10px 20px;
+    border-radius:30px;
+    font-size:15px;
+    font-weight:700;
+    background:#dcfce7;
+    color:#15803d;
+}
+
+/*================ ROUTE SECTION ================*/
+
+.route{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:25px 35px;
+    background:#ffffff !important;
+    border-bottom:1px solid #e5eefb;
+}
+
+.route span{
+    flex:1;
+    text-align:center;
+    font-size:18px;
+    font-weight:600;
+    color:#2563eb;
+}
+
+.route hr{
+    flex:2;
+    height:4px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(90deg,#2563eb,#38bdf8,#14b8a6);
+}
+
+/*================ BOOKING BODY ================*/
+
+.booking-body{
+    padding:30px 35px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    background:#ffffff !important;
+}
+
+/*================ BOOKING ITEM ================*/
+
+.booking-item{
+    background:#f8fbff;
+    border:1px solid #e5eefb;
+    border-radius:18px;
+    padding:22px;
+    transition:.35s;
+    box-shadow:0 6px 18px rgba(15,23,42,.05);
+}
+
+.booking-item:hover{
+    transform:translateY(-6px);
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    box-shadow:0 18px 35px rgba(37,99,235,.20);
+}
+
+.booking-item span{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:#64748b;
+    margin-bottom:10px;
+    transition:.35s;
+}
+
+.booking-item strong{
+    display:block;
+    font-size:20px;
+    font-weight:700;
+    color:#0f172a;
+    word-break:break-word;
+    transition:.35s;
+}
+
+.booking-item:hover span,
+.booking-item:hover strong{
+    color:#fff;
+}
+
+/*================ PNR SPECIAL ================*/
+
+.booking-item:nth-child(3){
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+}
+
+.booking-item:nth-child(3) strong{
+    color:#2563eb;
+    font-size:22px;
+    letter-spacing:1px;
+    font-weight:800;
+}
+
+.booking-item:nth-child(3):hover{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+.booking-item:nth-child(3):hover strong{
+    color:#fff;
+}
+/*================ BOOKING FOOTER ================*/
+
+.booking-footer{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:18px;
+    padding:0 35px 35px;
+    flex-wrap:wrap;
+    background:#ffffff !important;
+}
+
+/*================ DOWNLOAD BUTTON ================*/
+
+.download-btn{
+    min-width:190px;
+    height:54px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    box-shadow:0 12px 25px rgba(37,99,235,.25);
+    transition:.35s;
+}
+
+.download-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 35px rgba(37,99,235,.35);
+}
+
+.download-btn:active{
+    transform:scale(.98);
+}
+
+/*================ CANCEL BUTTON ================*/
+
+.cancel-btn{
+    min-width:190px;
+    height:54px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    box-shadow:0 12px 25px rgba(239,68,68,.25);
+    transition:.35s;
+}
+
+.cancel-btn:hover:not(:disabled){
+    transform:translateY(-4px);
+    box-shadow:0 18px 35px rgba(239,68,68,.35);
+}
+
+.cancel-btn:active{
+    transform:scale(.98);
+}
+
+.cancel-btn:disabled{
+    background:#9ca3af;
+    box-shadow:none;
+    cursor:not-allowed;
+    opacity:.8;
+}
+
+/*================ ANIMATION ================*/
+
+.booking-card{
+    animation:fadeUp .45s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/*================ HOVER EFFECT ================*/
+
+.booking-card:hover .booking-header{
+    background:linear-gradient(135deg,#1d4ed8,#2563eb);
+}
+
+.booking-card:hover .status{
+    transform:scale(1.05);
+}
+
+/*================ BUTTON FOCUS ================*/
+
+.download-btn:focus,
+.cancel-btn:focus{
+    outline:none;
+    box-shadow:0 0 0 4px rgba(37,99,235,.18);
+}
+
+/*================ LAPTOP ================*/
+
+@media(max-width:1024px){
+
+    .my-bookings{
+        padding:100px 30px 60px;
+    }
+
+    .my-bookings h2{
+        font-size:38px;
+    }
+
+    .booking-header{
+        padding:25px;
+    }
+
+    .booking-header h3{
+        font-size:26px;
+    }
+
+    .route{
+        padding:22px 25px;
+    }
+
+    .booking-body{
+        grid-template-columns:repeat(2,1fr);
+        padding:25px;
+    }
+
+    .booking-footer{
+        padding:0 25px 25px;
+    }
+
+}
+
+/*================ TABLET ================*/
+
+@media(max-width:768px){
+
+    .my-bookings{
+        padding:90px 20px 50px;
+    }
+
+    .my-bookings h2{
+        font-size:32px;
+        margin-bottom:35px;
+    }
+
+    .booking-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .status{
+        align-self:flex-start;
+    }
+
+    .route{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .route hr{
+        width:4px;
+        height:70px;
+    }
+
+    .booking-body{
+        grid-template-columns:1fr 1fr;
+        gap:15px;
+    }
+
+    .booking-footer{
+        justify-content:center;
+    }
+
+    .download-btn,
+    .cancel-btn{
+        width:100%;
+    }
+
+}
+
+/*================ MOBILE ================*/
+
+@media(max-width:480px){
+
+    .my-bookings{
+        padding:85px 15px 40px;
+    }
+
+    .my-bookings h2{
+        font-size:28px;
+    }
+
+    .no-booking{
+        padding:45px 20px;
+        font-size:18px;
+    }
+
+    .booking-card{
+        border-radius:18px;
+    }
+
+    .booking-header{
+        padding:20px;
+    }
+
+    .booking-header h3{
+        font-size:21px;
+    }
+
+    .status{
+        font-size:13px;
+        padding:8px 14px;
+    }
+
+    .route{
+        padding:18px;
+    }
+
+    .route span{
+        font-size:15px;
+    }
+
+    .route hr{
+        height:55px;
+    }
+
+    .booking-body{
+        grid-template-columns:1fr;
+        padding:20px;
+    }
+
+    .booking-item{
+        padding:18px;
+    }
+
+    .booking-item strong{
+        font-size:18px;
+    }
+
+    .booking-footer{
+        padding:0 20px 20px;
+        gap:12px;
+    }
+
+    .download-btn,
+    .cancel-btn{
+        height:50px;
+        font-size:15px;
+    }
+
+}
+
+/*================ LARGE SCREEN ================*/
+
+@media(min-width:1400px){
+
+    .my-bookings{
+        max-width:1600px;
+        margin:auto;
+    }
+
+    .booking-card{
+        max-width:1300px;
+    }
+
+}
+
+/*================ SCROLLBAR ================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#edf2f7;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#1d4ed8;
+}
+
+/*================ SELECTION ================*/
+
+::selection{
+    background:#2563eb;
+    color:#fff;
+}
+
+/*================ TRANSITIONS ================*/
+
+.booking-card,
+.booking-item,
+.download-btn,
+.cancel-btn,
+.status{
+    transition:.35s ease;
+}

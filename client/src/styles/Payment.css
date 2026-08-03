@@ -1,0 +1,284 @@
+/* ===========================
+   PAYMENT PAGE
+=========================== */
+
+.payment-page{
+min-height:100vh;
+padding:40px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+}
+
+.payment-container{
+width:100%;
+max-width:1350px;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+/* ===========================
+   LEFT PANEL
+=========================== */
+
+.payment-left{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:20px;
+padding:30px;
+}
+
+.payment-left h2{
+font-size:28px;
+margin-bottom:20px;
+color:#00d4ff;
+}
+
+/* ===========================
+   BOOKING CARD
+=========================== */
+
+.booking-card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+border-radius:16px;
+padding:22px;
+margin-bottom:30px;
+}
+
+.booking-card p{
+margin:12px 0;
+font-size:16px;
+color:#e8f4ff;
+}
+
+.booking-card strong{
+color:#00d4ff;
+}
+
+/* ===========================
+   PAYMENT METHODS
+=========================== */
+
+.payment-methods{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-bottom:30px;
+}
+
+.payment-methods button{
+padding:16px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.12);
+color:#fff;
+font-size:16px;
+cursor:pointer;
+transition:.25s;
+}
+
+.payment-methods button:hover{
+border-color:#00d4ff;
+background:rgba(0,212,255,.12);
+}
+
+.payment-methods .active{
+background:#00bcd4;
+color:#fff;
+border-color:#00bcd4;
+}
+
+/* ===========================
+   PAYMENT FORM
+=========================== */
+
+.payment-form{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.payment-form input,
+.payment-form select{
+width:100%;
+padding:14px 16px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.06);
+color:#fff;
+font-size:15px;
+outline:none;
+transition:.25s;
+}
+
+.payment-form input:focus,
+.payment-form select:focus{
+border-color:#00d4ff;
+}
+
+.payment-form input::placeholder{
+color:#d0d0d0;
+}
+
+.card-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+/* ===========================
+   RIGHT PANEL
+=========================== */
+
+.payment-right{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:20px;
+padding:30px;
+height:fit-content;
+position:sticky;
+top:30px;
+}
+
+.payment-right h2{
+font-size:28px;
+margin-bottom:25px;
+color:#00d4ff;
+}
+
+/* ===========================
+   FARE CARD
+=========================== */
+
+.fare-card{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.fare-card div{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:17px;
+color:#eef7ff;
+}
+
+.fare-card hr{
+border:none;
+height:1px;
+background:rgba(255,255,255,.15);
+margin:10px 0;
+}
+
+.total{
+font-size:22px !important;
+font-weight:700;
+color:#00d4ff !important;
+}
+
+/* ===========================
+   PAY BUTTON
+=========================== */
+
+.pay-btn{
+width:100%;
+margin-top:25px;
+padding:16px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#00bcd4,#1976d2);
+color:#fff;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+.pay-btn:hover{
+transform:translateY(-2px);
+filter:brightness(1.05);
+}
+
+.pay-btn:active{
+transform:scale(.98);
+}
+
+/* ===========================
+   SECURITY TEXT
+=========================== */
+
+.secure-text{
+margin-top:18px;
+text-align:center;
+font-size:14px;
+color:#cfefff;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:1100px){
+
+.payment-container{
+grid-template-columns:1fr;
+}
+
+.payment-right{
+position:static;
+}
+
+}
+
+@media(max-width:768px){
+
+.payment-page{
+padding:20px;
+}
+
+.payment-left,
+.payment-right{
+padding:22px;
+}
+
+.payment-methods{
+grid-template-columns:1fr;
+}
+
+.card-row{
+grid-template-columns:1fr;
+}
+
+.payment-left h2,
+.payment-right h2{
+font-size:24px;
+}
+
+.pay-btn{
+font-size:16px;
+}
+
+}
+
+@media(max-width:480px){
+
+.booking-card p,
+.fare-card div{
+font-size:15px;
+}
+
+.total{
+font-size:18px !important;
+}
+
+.pay-btn{
+padding:14px;
+}
+
+}

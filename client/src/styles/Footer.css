@@ -1,0 +1,175 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+width:100%;
+background:linear-gradient(135deg,#06142e,#0f2750);
+color:#fff;
+padding:70px 8% 25px;
+margin-top:0;
+scroll-margin-top:110px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1.2fr;
+gap:40px;
+max-width:1400px;
+margin:auto;
+}
+
+.footer-section h3{
+font-size:22px;
+margin-bottom:22px;
+color:#fff;
+position:relative;
+}
+
+.footer-section h3::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-8px;
+width:45px;
+height:3px;
+background:#42a5f5;
+border-radius:5px;
+}
+
+.footer-logo{
+font-size:34px;
+font-weight:700;
+margin-bottom:18px;
+color:#42a5f5;
+}
+
+.footer-section p{
+font-size:15px;
+line-height:1.8;
+color:#d8e4ff;
+}
+
+.footer-section ul{
+list-style:none;
+margin-top:5px;
+}
+
+.footer-section ul li{
+margin:14px 0;
+font-size:15px;
+color:#d8e4ff;
+transition:.3s;
+cursor:pointer;
+}
+
+.footer-section ul li:hover{
+color:#42a5f5;
+transform:translateX(6px);
+}
+
+.footer-section ul li a{
+text-decoration:none;
+color:#d8e4ff;
+transition:.3s;
+}
+
+.footer-section ul li a:hover{
+color:#42a5f5;
+}
+
+/* ================= SOCIAL ================= */
+
+.social-icons{
+display:flex;
+gap:15px;
+margin:20px 0;
+flex-wrap:wrap;
+}
+
+.social-icons a{
+width:46px;
+height:46px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+color:#fff;
+font-size:18px;
+text-decoration:none;
+transition:.35s;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.15);
+}
+
+.social-icons a:hover{
+background:#42a5f5;
+transform:translateY(-6px) rotate(360deg);
+box-shadow:0 10px 25px rgba(66,165,245,.45);
+}
+
+.footer-contact{
+margin-top:20px;
+font-size:15px;
+line-height:2;
+}
+
+/* ================= LINE ================= */
+
+.footer-line{
+margin:45px 0 20px;
+border:none;
+height:1px;
+background:rgba(255,255,255,.15);
+}
+
+/* ================= COPYRIGHT ================= */
+
+.footer-bottom{
+text-align:center;
+font-size:15px;
+color:#d8e4ff;
+letter-spacing:.5px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.footer-container{
+grid-template-columns:repeat(2,1fr);
+gap:35px;
+}
+
+}
+
+@media(max-width:768px){
+
+.footer{
+padding:55px 25px 25px;
+}
+
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.footer-section h3::after{
+left:50%;
+transform:translateX(-50%);
+}
+
+.social-icons{
+justify-content:center;
+}
+
+.footer-logo{
+font-size:30px;
+}
+
+}

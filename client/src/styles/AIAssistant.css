@@ -1,0 +1,415 @@
+/* ===========================
+   AI ASSISTANT PAGE
+=========================== */
+
+.assistant-page{
+width:100%;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+background:linear-gradient(135deg,#06131f,#0b1d30,#102944);
+color:#fff;
+overflow:hidden;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.assistant-header{
+width:100%;
+height:80px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 35px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,255,255,.12);
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+z-index:100;
+}
+
+.assistant-header h2{
+font-size:28px;
+font-weight:700;
+margin-bottom:4px;
+letter-spacing:.5px;
+}
+
+.assistant-header p{
+font-size:14px;
+opacity:.8;
+}
+
+/* ===========================
+   CLEAR BUTTON
+=========================== */
+
+.clear-btn{
+padding:11px 22px;
+border:none;
+border-radius:50px;
+background:linear-gradient(135deg,#1976d2,#0d47a1);
+color:#fff;
+font-size:15px;
+cursor:pointer;
+transition:.35s;
+}
+
+.clear-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(33,150,243,.25);
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+.assistant-body{
+flex:1;
+display:flex;
+gap:30px;
+padding:30px;
+overflow:hidden;
+}
+
+/* ===========================
+   AVATAR SECTION
+=========================== */
+
+.assistant-body>.ai-avatar,
+.avatar-wrapper{
+width:260px;
+min-width:260px;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding-top:30px;
+}
+
+/* ===========================
+   CHAT BOX
+=========================== */
+
+.chat-box{
+flex:1;
+display:flex;
+flex-direction:column;
+gap:18px;
+padding:25px;
+overflow-y:auto;
+border-radius:25px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 12px 30px rgba(0,0,0,.25);
+scroll-behavior:smooth;
+}
+
+/* Scrollbar */
+
+.chat-box::-webkit-scrollbar{
+width:7px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+background:#2196f3;
+border-radius:20px;
+}
+
+.chat-box::-webkit-scrollbar-track{
+background:transparent;
+}
+
+/* ===========================
+   USER MESSAGE
+=========================== */
+
+.user-message{
+align-self:flex-end;
+max-width:72%;
+padding:14px 18px;
+background:linear-gradient(135deg,#1976d2,#1565c0);
+border-radius:18px 18px 4px 18px;
+font-size:15px;
+line-height:1.6;
+word-wrap:break-word;
+animation:fadeUp .35s ease;
+box-shadow:0 6px 18px rgba(0,120,255,.20);
+}
+
+/* ===========================
+   AI MESSAGE
+=========================== */
+
+.ai-message{
+align-self:flex-start;
+max-width:72%;
+padding:14px 18px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.10);
+border-radius:18px 18px 18px 4px;
+font-size:15px;
+line-height:1.7;
+white-space:pre-wrap;
+word-wrap:break-word;
+animation:fadeUp .35s ease;
+}
+
+/* ===========================
+   TYPING
+=========================== */
+
+.typing{
+width:max-content;
+padding:12px 18px;
+background:rgba(255,255,255,.08);
+border-radius:50px;
+font-size:14px;
+opacity:.9;
+animation:blink 1s infinite;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes blink{
+
+0%{
+opacity:.3;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+opacity:.3;
+}
+
+}
+/* ===========================
+   INPUT AREA
+=========================== */
+
+.assistant-input{
+width:100%;
+display:flex;
+align-items:center;
+gap:15px;
+padding:20px 30px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+border-top:1px solid rgba(255,255,255,.12);
+}
+
+.assistant-input input{
+flex:1;
+height:55px;
+padding:0 20px;
+border:none;
+outline:none;
+border-radius:50px;
+background:rgba(255,255,255,.12);
+color:#fff;
+font-size:16px;
+transition:.3s;
+}
+
+.assistant-input input::placeholder{
+color:rgba(255,255,255,.6);
+}
+
+.assistant-input input:focus{
+background:rgba(255,255,255,.18);
+box-shadow:0 0 0 2px rgba(33,150,243,.35);
+}
+
+/* ===========================
+   VOICE BUTTON
+=========================== */
+
+.voice-button{
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:linear-gradient(135deg,#00bcd4,#0288d1);
+color:#fff;
+font-size:22px;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:.3s;
+}
+
+.voice-button:hover{
+transform:scale(1.08);
+box-shadow:0 8px 18px rgba(0,188,212,.25);
+}
+
+/* ===========================
+   SEND BUTTON
+=========================== */
+
+.send-button{
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:linear-gradient(135deg,#1976d2,#0d47a1);
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.send-button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(33,150,243,.25);
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:992px){
+
+.assistant-body{
+flex-direction:column;
+align-items:center;
+padding:20px;
+gap:20px;
+}
+
+.assistant-body>.ai-avatar,
+.avatar-wrapper{
+width:100%;
+min-width:100%;
+padding-top:0;
+justify-content:center;
+}
+
+.chat-box{
+width:100%;
+height:60vh;
+}
+
+.user-message,
+.ai-message{
+max-width:90%;
+}
+
+}
+
+@media(max-width:768px){
+
+.assistant-header{
+padding:15px 20px;
+height:auto;
+flex-direction:column;
+gap:15px;
+text-align:center;
+}
+
+.assistant-header h2{
+font-size:22px;
+}
+
+.assistant-header p{
+font-size:13px;
+}
+
+.clear-btn{
+width:100%;
+}
+
+.assistant-input{
+padding:15px;
+gap:10px;
+}
+
+.assistant-input input{
+height:50px;
+font-size:15px;
+}
+
+.voice-button{
+width:50px;
+height:50px;
+font-size:20px;
+}
+
+.send-button{
+padding:12px 22px;
+font-size:15px;
+}
+
+.chat-box{
+height:58vh;
+padding:18px;
+}
+
+}
+
+@media(max-width:480px){
+
+.assistant-header h2{
+font-size:20px;
+}
+
+.assistant-input{
+flex-wrap:wrap;
+}
+
+.voice-button{
+width:48px;
+height:48px;
+}
+
+.assistant-input input{
+width:100%;
+order:1;
+}
+
+.voice-button{
+order:2;
+}
+
+.send-button{
+order:3;
+flex:1;
+}
+
+.user-message,
+.ai-message{
+max-width:100%;
+font-size:14px;
+padding:12px 15px;
+}
+
+.chat-box{
+height:55vh;
+}
+
+}

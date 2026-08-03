@@ -1,0 +1,69 @@
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import UserDashboard from "./pages/UserDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import NotFound from "./pages/NotFound";
+import SearchTrain from "./pages/SearchTrain";
+import BookTicket from "./pages/BookTicket";
+import MyBookings from "./pages/MyBookings";
+import AIChat from "./components/AIChat";
+import PreLoader from "./components/PreLoader";
+import Background from "./components/Background";
+import AIAssistant from "./pages/user/AIAssistant";
+import RailwayMap from "./pages/user/RailwayMap";
+import Payment from "./components/Payment";
+
+function AppContent() {
+  const location = useLocation();
+
+  return (
+    <>
+      <Background />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/user-dashboard" element={<UserDashboard />} />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/search-train" element={<SearchTrain />} />
+        <Route path="/book-ticket/:id" element={<BookTicket />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/ai-assistant" element={<AIAssistant />} />
+        <Route path="*" element={<NotFound />} />
+        <Route path="/railway-map" element={<RailwayMap />} />
+        <Route path="/payment" element={<Payment />} />
+      </Routes>
+
+      {location.pathname !== "/ai-assistant" && <AIChat />}
+    </>
+  );
+}
+
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <PreLoader />;
+  }
+
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+export default App;
