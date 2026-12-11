@@ -1,6 +1,6 @@
 import axios from "axios";
 import Booking from "../models/Booking.js";
-import Train from "../models/Train.js";
+import Train from "../models/train.js";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
