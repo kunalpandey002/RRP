@@ -1,4 +1,4 @@
-import Train from "../models/Train.js";
+import Train from "../models/train.js";
 
 export const addTrain = async (req, res) => {
   try {
