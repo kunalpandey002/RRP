@@ -3,139 +3,91 @@ import Booking from "../models/Booking.js";
 import Train from "../models/Train.js";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+
 export const chatWithAI = async (req,res)=>{
-
 try{
-
 const {message}=req.body;
 
-let userId=null;
+if(!message||!message.trim()){
+return res.json({
+success:true,
+reply:"Please enter a message."
+});
+}
 
+const msg=message.toLowerCase().trim();
+
+let userId=null;
 const authHeader=req.headers.authorization;
 
-
-if(authHeader && authHeader.startsWith("Bearer ")){
-
+if(authHeader&&authHeader.startsWith("Bearer ")){
 try{
-
 const token=authHeader.split(" ")[1];
-
-const decoded=jwt.verify(
-token,
-process.env.JWT_SECRET
-);
-
+const decoded=jwt.verify(token,process.env.JWT_SECRET);
 userId=decoded.id;
-
-}
-catch(error){
-
+}catch(error){
 userId=null;
-
+}
 }
 
+/* =========================================
+PERSONALIZED GREETING
+========================================= */
+
+if(
+msg==="hello"||
+msg==="hi"||
+msg==="hii"||
+msg==="hey"||
+msg==="hello xero"||
+msg==="hi xero"||
+msg==="hii xero"
+){
+let name="there";
+
+if(userId){
+const currentUser=await User.findById(userId).select("fullName");
+name=currentUser?.fullName||"there";
 }
-    const msg = message.toLowerCase();
 
+return res.json({
+success:true,
+reply:`Hello ${name}! 👋 I'm XERO AI, your Railway Assistant. How can I help you today?`
+});
+}
 
-    // =======================================
-    // USER CONTEXT
-    // =======================================
+/* =========================================
+PNR SEARCH
+========================================= */
 
-  const currentUser = await User.findById(userId).select(
-  "fullName email phone"
-);
+const pnrMatch=message.match(/PNR\d+/i);
 
-    const latestBooking = await Booking.findOne({
-      user: userId
-    })
-      .populate("train")
-      .sort({ createdAt: -1 });
+if(pnrMatch){
 
-    let userContext = `
-User Name : ${currentUser?.fullName || "Unknown"}
-Email : ${currentUser?.email || ""}
-Phone : ${currentUser?.phone || ""}
-`;
+if(!userId){
+return res.json({
+success:true,
+reply:"Please login first to check your booking."
+});
+}
 
-    if (latestBooking) {
+const pnr=pnrMatch[0].toUpperCase();
 
-      userContext += `
+const booking=await Booking.findOne({
+pnr:pnr,
+user:userId
+}).populate("train");
 
-Latest Journey
+if(!booking){
+return res.json({
+success:true,
+reply:`Sorry, ${pnr} ki booking nahi mili.`
+});
+}
 
-Passenger : ${latestBooking.passengerName}
-
-Train : ${latestBooking.train.trainName}
-
-Train Number : ${latestBooking.train.trainNumber}
-
-From : ${latestBooking.train.source}
-
-To : ${latestBooking.train.destination}
-
-Seat : ${latestBooking.seatNumber}
-
-PNR : ${latestBooking.pnr}
-
-Journey Date : ${latestBooking.journeyDate
-          .toISOString()
-          .substring(0, 10)}
-
-Status : ${latestBooking.bookingStatus}
-`;
-
-    }
-
-
-
-    // =================================================
-    // 1. SEARCH BOOKING BY PNR
-    // =================================================
-
-
-    const pnrMatch = message.match(/PNR\d+/i);
-
-
-    if (pnrMatch) {
-
-
-      const pnr = pnrMatch[0].toUpperCase();
-
-
-
-      const booking = await Booking.findOne({
-
-        pnr: pnr,
-        user: userId
-
-      })
-        .populate("train");
-
-
-
-      if (!booking) {
-
-        return res.json({
-
-          success: true,
-
-          reply:
-            `Sorry, ${pnr} ki booking nahi mili.`
-
-        });
-
-      }
-
-
-
-      return res.json({
-
-        success: true,
-
-
-        reply:
-          `🎫 Booking Details
+return res.json({
+success:true,
+reply:`🎫 Booking Details
 
 Passenger Name : ${booking.passengerName}
 Age : ${booking.age}
@@ -150,80 +102,47 @@ To : ${booking.train.destination}
 PNR : ${booking.pnr}
 Seat : ${booking.seatNumber}
 
-Journey Date : ${booking.journeyDate.toISOString().substring(0, 10)}
+Journey Date : ${booking.journeyDate.toISOString().substring(0,10)}
 
 Booking Status : ${booking.bookingStatus}`
+});
+}
 
-      });
+/* =========================================
+MY BOOKINGS
+========================================= */
 
+if(
+msg.includes("my booking")||
+msg.includes("my bookings")||
+msg.includes("my ticket")||
+msg.includes("show booking")
+){
 
-    }
+if(!userId){
+return res.json({
+success:true,
+reply:"Please login first to view your bookings."
+});
+}
 
+const bookings=await Booking.find({
+user:userId
+})
+.populate("train")
+.sort({createdAt:-1});
 
+if(bookings.length===0){
+return res.json({
+success:true,
+reply:"You don't have any bookings yet. 😊"
+});
+}
 
+let reply=`🎫 Your Booking Details:\n\n`;
 
-
-
-    // =================================================
-    // 2. SHOW MY BOOKINGS
-    // =================================================
-
-
-    if (
-
-      msg.includes("my booking") ||
-      msg.includes("my bookings") ||
-      msg.includes("my ticket") ||
-      msg.includes("show booking")
-
-    ) {
-
-
-
-      const bookings = await Booking.find({
-
-        user: userId
-
-      })
-        .populate("train")
-        .sort({
-
-          createdAt: -1
-
-        });
-
-
-
-      if (bookings.length === 0) {
-
-
-        return res.json({
-
-          success: true,
-
-          reply:
-            "You don't have any bookings yet. 😊"
-
-        });
-
-
-      }
-
-
-
-      let reply =
-        `🎫 Your Booking Details:
-
-`;
-
-
-
-      bookings.forEach((booking, index) => {
-
-
-        reply +=
-          `
-${index + 1}. 🚆 ${booking.train.trainName}
+bookings.forEach((booking,index)=>{
+reply+=`${index+1}. 🚆 ${booking.train.trainName}
 
 Train No : ${booking.train.trainNumber}
 
@@ -233,134 +152,140 @@ To : ${booking.train.destination}
 PNR : ${booking.pnr}
 Seat : ${booking.seatNumber}
 
-Journey Date : ${booking.journeyDate.toISOString().substring(0, 10)}
+Journey Date : ${booking.journeyDate.toISOString().substring(0,10)}
 
 Status : ${booking.bookingStatus}
 
 ----------------------
 
 `;
+});
 
-      });
+return res.json({
+success:true,
+reply
+});
+}
 
+/* =========================================
+CANCEL TICKET
+========================================= */
 
+if(
+msg.includes("cancel ticket")||
+msg.includes("cancel my ticket")||
+msg.includes("cancel booking")
+){
 
-      return res.json({
+if(!userId){
+return res.json({
+success:true,
+reply:"Please login first to cancel your ticket."
+});
+}
 
-        success: true,
+const booking=await Booking.findOne({
+user:userId,
+bookingStatus:"Confirmed"
+})
+.sort({createdAt:-1})
+.populate("train");
 
-        reply
+if(!booking){
+return res.json({
+success:true,
+reply:"You don't have any active booking."
+});
+}
 
-      });
+booking.bookingStatus="Cancelled";
+await booking.save();
 
-
-    }
-
-
-    // ========================================
-    // CANCEL TICKET
-    // ========================================
-
-    if (
-      msg.includes("cancel ticket") ||
-      msg.includes("cancel my ticket") ||
-      msg.includes("cancel booking")
-    ) {
-
-      const booking = await Booking.findOne({
-        user: userId,
-        bookingStatus: "Confirmed"
-      }).sort({ createdAt: -1 }).populate("train");
-
-      if (!booking) {
-
-        return res.json({
-          success: true,
-          reply: "You don't have any active booking."
-        });
-
-      }
-
-      booking.bookingStatus = "Cancelled";
-
-      await booking.save();
-
-      return res.json({
-
-        success: true,
-
-        reply:
-          `✅ Your ticket has been cancelled successfully.
+return res.json({
+success:true,
+reply:`✅ Your ticket has been cancelled successfully.
 
 PNR : ${booking.pnr}
 
 Train : ${booking.train.trainName}
 
 Refund will be processed shortly.`
+});
+}
 
-      });
+/* =========================================
+MY PROFILE
+========================================= */
 
-    }
+if(
+msg.includes("my profile")||
+msg==="profile"||
+msg.includes("my details")
+){
 
+if(!userId){
+return res.json({
+success:true,
+reply:"Please login first to view your profile."
+});
+}
 
-    // ========================================
-    // MY PROFILE
-    // ========================================
+const user=await User.findById(userId).select(
+"fullName email phone"
+);
 
-    if (
-      msg.includes("my profile") ||
-      msg.includes("profile") ||
-      msg.includes("my details")
-    ) {
+if(!user){
+return res.json({
+success:true,
+reply:"User profile not found."
+});
+}
 
-      const user = await User.findById(userId);
-
-      return res.json({
-
-        success: true,
-
-        reply:
-          `👤 Profile
+return res.json({
+success:true,
+reply:`👤 Profile
 
 Name : ${user.fullName}
 
 Email : ${user.email}
 Phone : ${user.phone}`
+});
+}
 
-      });
-
-    }
-
-    // ========================================
-// NEXT JOURNEY
-// ========================================
+/* =========================================
+NEXT JOURNEY
+========================================= */
 
 if(
-msg.includes("next journey") ||
+msg.includes("next journey")||
 msg.includes("my next train")
 ){
 
+if(!userId){
+return res.json({
+success:true,
+reply:"Please login first to check your next journey."
+});
+}
+
 const booking=await Booking.findOne({
-user:userId
+user:userId,
+bookingStatus:"Confirmed",
+journeyDate:{$gte:new Date()}
 })
 .populate("train")
 .sort({journeyDate:1});
 
 if(!booking){
-
 return res.json({
 success:true,
 reply:"No upcoming journey found."
 });
-
 }
 
 return res.json({
-
 success:true,
-
-reply:
-`🚆 Your next journey
+reply:`🚆 Your next journey
 
 Train : ${booking.train.trainName}
 
@@ -371,39 +296,33 @@ To : ${booking.train.destination}
 Seat : ${booking.seatNumber}
 
 Date : ${booking.journeyDate.toISOString().substring(0,10)}`
+});
+}
 
+/* =========================================
+TRAIN NUMBER SEARCH
+========================================= */
+
+const numberMatch=message.match(/\b\d{4,6}\b/);
+
+if(numberMatch){
+
+const trainNumber=numberMatch[0];
+
+const train=await Train.findOne({
+trainNumber:trainNumber
 });
 
+if(!train){
+return res.json({
+success:true,
+reply:`Sorry, train number ${trainNumber} ki information nahi mili.`
+});
 }
-    // =================================================
-    // 3. SEARCH TRAIN BY NUMBER
-    // =================================================
 
-    const numberMatch = message.match(/\b\d{4,6}\b/);
-
-    if (numberMatch) {
-
-      const trainNumber = numberMatch[0];
-
-      const train = await Train.findOne({
-        trainNumber: trainNumber
-      });
-
-
-      if (!train) {
-
-        return res.json({
-          success: true,
-          reply: `Sorry, train number ${trainNumber} ki information nahi mili.`
-        });
-
-      }
-
-
-      return res.json({
-        success: true,
-        reply:
-          `🚆 Train Details
+return res.json({
+success:true,
+reply:`🚆 Train Details
 
 Train Name : ${train.trainName}
 Train Number : ${train.trainNumber}
@@ -419,30 +338,33 @@ Seats Available : ${train.availableSeats}
 
 Type : ${train.trainType}
 Status : ${train.status}`
-      });
+});
+}
 
-    }
+/* =========================================
+TRAIN NAME SEARCH
+========================================= */
 
+const possibleTrainName=message
+.replace(/train/gi,"")
+.replace(/details/gi,"")
+.replace(/information/gi,"")
+.trim();
 
+if(possibleTrainName.length>=3){
 
-    // =================================================
-    // 4. SEARCH TRAIN BY NAME
-    // =================================================
+const matchedTrain=await Train.findOne({
+trainName:{
+$regex:possibleTrainName,
+$options:"i"
+}
+});
 
-    const allTrains = await Train.find();
+if(matchedTrain){
 
-
-    const matchedTrain = allTrains.find(train =>
-      msg.includes(train.trainName.toLowerCase())
-    );
-
-
-    if (matchedTrain) {
-
-      return res.json({
-        success: true,
-        reply:
-          `🚆 Train Details
+return res.json({
+success:true,
+reply:`🚆 Train Details
 
 Train Name : ${matchedTrain.trainName}
 Train Number : ${matchedTrain.trainNumber}
@@ -458,106 +380,74 @@ Seats Available : ${matchedTrain.availableSeats}
 
 Type : ${matchedTrain.trainType}
 Status : ${matchedTrain.status}`
-      });
+});
+}
+}
 
-    }
+/* =========================================
+SOURCE TO DESTINATION SEARCH
+========================================= */
 
+let source="";
+let destination="";
 
+if(msg.includes(" se ")){
+const data=msg.split(" se ");
 
-    // =================================================
-    // 5. SEARCH FROM TO TRAIN
-    // =================================================
+source=data[0]
+.replace("train","")
+.replace("trains","")
+.trim();
 
-    let source = "";
-    let destination = "";
+destination=data[1]
+.replace("train","")
+.replace("trains","")
+.replace("batao","")
+.replace("dikhao","")
+.replace("chahiye","")
+.trim();
+}
+else if(msg.includes(" to ")){
+const data=msg.split(" to ");
 
+source=data[0]
+.replace("train","")
+.replace("trains","")
+.trim();
 
+destination=data[1]
+.replace("train","")
+.replace("trains","")
+.replace("batao","")
+.replace("dikhao","")
+.replace("chahiye","")
+.trim();
+}
 
-    if (msg.includes(" se ")) {
+if(source&&destination){
 
-      let data = msg.split(" se ");
+const trains=await Train.find({
+source:{
+$regex:`^${source}$`,
+$options:"i"
+},
+destination:{
+$regex:`^${destination}$`,
+$options:"i"
+}
+}).limit(10);
 
-      source = data[0]
-        .replace("train", "")
-        .replace("trains", "")
-        .trim();
+if(trains.length===0){
+return res.json({
+success:true,
+reply:`Sorry, ${source} se ${destination} ke liye koi train available nahi mili.`
+});
+}
 
+let reply=`🚆 ${source} → ${destination} Trains:\n\n`;
 
-      destination = data[1]
-        .replace("train", "")
-        .replace("trains", "")
-        .replace("batao", "")
-        .replace("dikhao", "")
-        .replace("chahiye", "")
-        .trim();
-
-    }
-
-
-
-    else if (msg.includes(" to ")) {
-
-      let data = msg.split(" to ");
-
-      source = data[0]
-        .replace("train", "")
-        .replace("trains", "")
-        .trim();
-
-
-      destination = data[1]
-        .replace("train", "")
-        .replace("trains", "")
-        .replace("batao", "")
-        .replace("dikhao", "")
-        .replace("chahiye", "")
-        .trim();
-
-    }
-
-
-
-    if (source && destination) {
-
-
-      const trains = await Train.find({
-
-        source: {
-          $regex: `^${source}$`,
-          $options: "i"
-        },
-
-        destination: {
-          $regex: `^${destination}$`,
-          $options: "i"
-        }
-
-      });
-
-
-
-      if (trains.length === 0) {
-
-        return res.json({
-          success: true,
-          reply: `Sorry, ${source} se ${destination} ke liye koi train available nahi mili.`
-        });
-
-      }
-
-
-
-      let reply =
-        `🚆 ${source} → ${destination} Trains:
-
-`;
-
-
-
-      trains.forEach((train, index) => {
-
-        reply +=
-          `${index + 1}. ${train.trainName}
+trains.forEach((train,index)=>{
+reply+=`${index+1}. ${train.trainName}
 
 Train No : ${train.trainNumber}
 Departure : ${train.departureTime}
@@ -568,80 +458,58 @@ Type : ${train.trainType}
 Status : ${train.status}
 
 `;
+});
 
-      });
+return res.json({
+success:true,
+reply
+});
+}
 
+/* =========================================
+STATION SEARCH
+========================================= */
 
+if(
+msg.includes("station")||
+msg.includes("train")||
+msg.includes("trains")
+){
 
-      return res.json({
-        success: true,
-        reply
-      });
+let station=msg
+.replace("train","")
+.replace("trains","")
+.replace("station","")
+.replace("batao","")
+.replace("dikhao","")
+.replace("chahiye","")
+.trim();
 
-    }
-    // =================================================
-    // 6. SEARCH BY STATION ONLY
-    // =================================================
+if(station){
 
-    if (
-      msg.includes("station") ||
-      msg.includes("train") ||
-      msg.includes("trains")
-    ) {
+const trains=await Train.find({
+$or:[
+{
+source:{
+$regex:station,
+$options:"i"
+}
+},
+{
+destination:{
+$regex:station,
+$options:"i"
+}
+}
+]
+}).limit(10);
 
-      let station = msg
-        .replace("train", "")
-        .replace("trains", "")
-        .replace("station", "")
-        .replace("batao", "")
-        .replace("dikhao", "")
-        .replace("chahiye", "")
-        .trim();
+if(trains.length>0){
 
+let reply=`🚆 ${station.toUpperCase()} Station Trains:\n\n`;
 
-
-      if (station) {
-
-
-        const trains = await Train.find({
-
-          $or: [
-
-            {
-              source: {
-                $regex: station,
-                $options: "i"
-              }
-            },
-
-            {
-              destination: {
-                $regex: station,
-                $options: "i"
-              }
-            }
-
-          ]
-
-        });
-
-
-
-        if (trains.length > 0) {
-
-
-          let reply =
-            `🚆 ${station.toUpperCase()} Station Trains:
-
-`;
-
-
-
-          trains.forEach((train, index) => {
-
-
-            reply +=
-              `${index + 1}. ${train.trainName}
+trains.forEach((train,index)=>{
+reply+=`${index+1}. ${train.trainName}
 
 Train No : ${train.trainNumber}
 
@@ -654,141 +522,126 @@ Fare : ₹${train.fare}
 Status : ${train.status}
 
 `;
+});
 
-          });
+return res.json({
+success:true,
+reply
+});
+}
+}
+}
 
+/* =========================================
+USER CONTEXT
+Only load when AI actually needs it
+========================================= */
 
+let userContext="No logged-in user.";
 
-          return res.json({
+if(userId){
 
-            success: true,
-            reply
+const [currentUser,latestBooking]=await Promise.all([
+User.findById(userId).select("fullName email phone"),
+Booking.findOne({
+user:userId
+})
+.populate("train")
+.sort({createdAt:-1})
+]);
 
-          });
+userContext=`
+User Name : ${currentUser?.fullName||"Unknown"}
+Email : ${currentUser?.email||""}
+Phone : ${currentUser?.phone||""}
+`;
 
+if(latestBooking&&latestBooking.train){
 
-        }
+userContext+=`
 
-      }
+Latest Journey
 
-    }
+Passenger : ${latestBooking.passengerName}
+Train : ${latestBooking.train.trainName}
+Train Number : ${latestBooking.train.trainNumber}
+From : ${latestBooking.train.source}
+To : ${latestBooking.train.destination}
+Seat : ${latestBooking.seatNumber}
+PNR : ${latestBooking.pnr}
+Journey Date : ${latestBooking.journeyDate.toISOString().substring(0,10)}
+Status : ${latestBooking.bookingStatus}
+`;
+}
+}
 
+/* =========================================
+OLLAMA XERO AI
+========================================= */
 
+const response=await axios.post(
+"http://localhost:11434/api/chat",
+{
+model:"qwen2.5:1.5b",
+messages:[
+{
+role:"system",
+content:`
+You are XERO AI, the Railway Reservation Assistant.
 
-    // =================================================
-    // 7. NORMAL AI CHAT
-    // =================================================
-
-
-    const response = await axios.post(
-
-      "https://openrouter.ai/api/v1/chat/completions",
-
-      {
-
-        model: "inclusionai/ling-3.0-flash:free",
-
-        messages: [
-
-          {
-
-            role: "system",
-
-            content: `
-You are XERO AI, an intelligent Railway Reservation Assistant.
-
-Current Logged-in User:
+IMPORTANT USER CONTEXT:
 
 ${userContext}
 
-You already know the user's latest booking.
+Use the user context when answering personal railway questions.
 
-If the user asks:
+If the user's name is available, address the user by name when natural.
 
-- my seat
-- my ticket
-- my train
-- my PNR
-- my booking
-- next journey
-- where am I travelling
-- booking status
+You are XERO AI for this Railway Reservation Portal.
 
-Answer directly using the above information.
+Answer railway-related questions clearly.
 
-If the user asks railway-related questions, answer politely.
-
-Always reply in simple English.
+Do not invent booking information.
 
 Keep answers short, friendly and helpful.
 
-Never say "I don't know" if the information is available above.
+Always reply in simple English.
 `
+},
+{
+role:"user",
+content:message
+}
+],
+stream:false,
+options:{
+num_predict:100,
+temperature:0.3
+}
+},
+{
+headers:{
+"Content-Type":"application/json"
+},
+timeout:30000
+}
+);
 
-          },
+return res.json({
+success:true,
+reply:response.data?.message?.content||"Sorry, I couldn't generate a response."
+});
 
-          {
+}catch(error){
 
-            role: "user",
-            content: message
+console.log(
+"XERO AI ERROR:",
+error.response?.data||error.message
+);
 
-          }
-
-        ]
-
-      },
-
-      {
-
-        headers: {
-
-          Authorization:
-            `Bearer ${process.env.OPENROUTER_API_KEY}`,
-
-          "Content-Type": "application/json",
-
-          "HTTP-Referer": "http://localhost:5173",
-
-          "X-Title": "Railway Reservation Portal"
-
-        }
-
-      }
-
-    );
-
-
-
-    return res.json({
-
-      success: true,
-
-      reply:
-        response.data.choices[0].message.content
-
-    });
-
-
-
-  }
-
-  catch (error) {
-
-
-    console.log(
-      error.response?.data || error.message
-    );
-
-
-    return res.status(500).json({
-
-      success: false,
-
-      message: "AI Server Error"
-
-    });
-
-
-  }
-
+return res.status(500).json({
+success:false,
+message:"AI Server Error"
+});
+}
 };

@@ -23,7 +23,7 @@ function Home() {
       <section className="hero" id="home">
         <div className="hero-content">
 
-          <span className="hero-tag">
+          <span className="heros-tag">
             🚄 India's Smart Railway Booking Platform
           </span>
 

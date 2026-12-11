@@ -1,253 +1,264 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
 import "../styles/Payment.css";
 
 function Payment() {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const navigate = useNavigate();
+  const [method, setMethod] = useState("upi");
+  const [loading, setLoading] = useState(false);
 
-    const [method, setMethod] = useState("upi");
+  const trainId = location.state?.train;
+  const bookingData = location.state?.bookingData;
 
-    const booking = {
+  const fare = Number(location.state?.fare || 0);
+  const gst = 50;
+  const convenienceFee = 30;
+  const total = fare + gst + convenienceFee;
 
-        trainName: "Vande Bharat Express",
+  const handlePayment = async () => {
+    if (!trainId || !bookingData) {
+      alert("Booking information missing. Please start booking again.");
+      navigate("/search-train");
+      return;
+    }
 
-        trainNumber: "22436",
+    const token = localStorage.getItem("token");
 
-        from: "New Delhi",
+    if (!token) {
+      alert("Please login before booking.");
+      navigate("/login");
+      return;
+    }
 
-        to: "Lucknow",
+    try {
+      setLoading(true);
 
-        date: "12 Aug 2026",
+      const response = await axios.post(
+        "http://localhost:5000/api/booking/create",
+        {
+          train: trainId,
+          passengerName: bookingData.passengerName,
+          age: bookingData.age,
+          gender: bookingData.gender,
+          journeyDate: bookingData.journeyDate,
+          seatNumber: bookingData.seatNumber
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
+        }
+      );
 
-        passenger: "Rahul Kumar",
-
-        seat: "B2 - 21",
-
-        fare: 1450
-
-    };
-
-    const handlePayment = () => {
-
-        alert("Payment Successful ✅");
+      if (response.data.success) {
+        alert("Payment Successful ✅\nTicket Booked Successfully 🎫");
 
         navigate("/my-bookings");
-
-    };
-
-    return (
-
-        <div className="payment-page">
-
-            <div className="payment-container">
-
-                <div className="payment-left">
-
-                    <h2>Booking Summary</h2>
-
-                    <div className="booking-card">
-
-                        <p><strong>Train :</strong> {booking.trainName}</p>
-
-                        <p><strong>Train No :</strong> {booking.trainNumber}</p>
-
-                        <p><strong>From :</strong> {booking.from}</p>
-
-                        <p><strong>To :</strong> {booking.to}</p>
-
-                        <p><strong>Date :</strong> {booking.date}</p>
-
-                        <p><strong>Passenger :</strong> {booking.passenger}</p>
-
-                        <p><strong>Seat :</strong> {booking.seat}</p>
-
-                    </div>
-
-                    <h2>Payment Method</h2>
-
-                    <div className="payment-methods">
-
-                        <button
-                            className={method === "upi" ? "active" : ""}
-                            onClick={() => setMethod("upi")}
-                        >
-                            📱 UPI
-                        </button>
-
-                        <button
-                            className={method === "card" ? "active" : ""}
-                            onClick={() => setMethod("card")}
-                        >
-                            💳 Card
-                        </button>
-
-                        <button
-                            className={method === "netbanking" ? "active" : ""}
-                            onClick={() => setMethod("netbanking")}
-                        >
-                            🏦 Net Banking
-                        </button>
-
-                        <button
-                            className={method === "wallet" ? "active" : ""}
-                            onClick={() => setMethod("wallet")}
-                        >
-                            👛 Wallet
-                        </button>
-
-                    </div>
-
-                    {
-
-                        method === "upi" && (
-
-                            <div className="payment-form">
-
-                                <input placeholder="Enter UPI ID" />
-
-                            </div>
-
-                        )
-
-                    }
-
-                    {
-
-                        method === "card" && (
-
-                            <div className="payment-form">
-
-                                <input placeholder="Card Number" />
-
-                                <input placeholder="Card Holder Name" />
-
-                                <div className="card-row">
-
-                                    <input placeholder="MM/YY" />
-
-                                    <input placeholder="CVV" />
-
-                                </div>
-
-                            </div>
-
-                        )
-
-                    }
-
-                    {
-
-                        method === "netbanking" && (
-
-                            <div className="payment-form">
-
-                                <select>
-
-                                    <option>Select Bank</option>
-
-                                    <option>SBI</option>
-
-                                    <option>HDFC</option>
-
-                                    <option>ICICI</option>
-
-                                    <option>PNB</option>
-
-                                </select>
-
-                            </div>
-
-                        )
-
-                    }
-
-                    {
-
-                        method === "wallet" && (
-
-                            <div className="payment-form">
-
-                                <select>
-
-                                    <option>Select Wallet</option>
-
-                                    <option>Paytm</option>
-
-                                    <option>PhonePe Wallet</option>
-
-                                    <option>Amazon Pay</option>
-
-                                </select>
-
-                            </div>
-
-                        )
-
-                    }
-
-                </div>
-
-                <div className="payment-right">
-
-                    <h2>Fare Details</h2>
-
-                    <div className="fare-card">
-
-                        <div>
-
-                            <span>Ticket Fare</span>
-
-                            <span>₹{booking.fare}</span>
-
-                        </div>
-
-                        <div>
-
-                            <span>GST</span>
-
-                            <span>₹50</span>
-
-                        </div>
-
-                        <div>
-
-                            <span>Convenience Fee</span>
-
-                            <span>₹30</span>
-
-                        </div>
-
-                        <hr />
-
-                        <div className="total">
-
-                            <span>Total</span>
-
-                            <span>₹1530</span>
-
-                        </div>
-
-                        <button
-                            className="pay-btn"
-                            onClick={handlePayment}
-                        >
-                            Pay ₹1530
-                        </button>
-
-                        <p className="secure-text">
-                            🔒 100% Secure Payment | SSL Encrypted | Safe & Trusted
-                        </p>
-                    </div>
-
-                </div>
-
+      } else {
+        alert(response.data.message || "Booking Failed");
+      }
+    } catch (error) {
+      console.log(
+        "Booking Error:",
+        error.response?.data || error.message
+      );
+
+      alert(
+        error.response?.data?.message ||
+        "Payment successful but ticket booking failed."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="payment-page">
+      <div className="payment-container">
+        <div className="payment-left">
+          <h2>Booking Summary</h2>
+
+          <div className="booking-card">
+            <p>
+              <strong>Train ID :</strong> {trainId}
+            </p>
+
+            <p>
+              <strong>Passenger :</strong>{" "}
+              {bookingData?.passengerName || "Not Available"}
+            </p>
+
+            <p>
+              <strong>Age :</strong>{" "}
+              {bookingData?.age || "Not Available"}
+            </p>
+
+            <p>
+              <strong>Gender :</strong>{" "}
+              {bookingData?.gender || "Not Available"}
+            </p>
+
+            <p>
+              <strong>Journey Date :</strong>{" "}
+              {bookingData?.journeyDate || "Not Available"}
+            </p>
+
+            <p>
+              <strong>Seat :</strong>{" "}
+              {bookingData?.seatNumber || "Not Available"}
+            </p>
+          </div>
+
+          <h2>Payment Method</h2>
+
+          <div className="payment-methods">
+            <button
+              type="button"
+              className={method === "upi" ? "active" : ""}
+              onClick={() => setMethod("upi")}
+            >
+              📱 UPI
+            </button>
+
+            <button
+              type="button"
+              className={method === "card" ? "active" : ""}
+              onClick={() => setMethod("card")}
+            >
+              💳 Card
+            </button>
+
+            <button
+              type="button"
+              className={method === "netbanking" ? "active" : ""}
+              onClick={() => setMethod("netbanking")}
+            >
+              🏦 Net Banking
+            </button>
+
+            <button
+              type="button"
+              className={method === "wallet" ? "active" : ""}
+              onClick={() => setMethod("wallet")}
+            >
+              👛 Wallet
+            </button>
+          </div>
+
+          {method === "upi" && (
+            <div className="payment-form">
+              <input
+                type="text"
+                placeholder="Enter UPI ID"
+              />
             </div>
+          )}
 
+          {method === "card" && (
+            <div className="payment-form">
+              <input
+                type="text"
+                placeholder="Card Number"
+              />
+
+              <input
+                type="text"
+                placeholder="Card Holder Name"
+              />
+
+              <div className="card-row">
+                <input
+                  type="text"
+                  placeholder="MM/YY"
+                />
+
+                <input
+                  type="password"
+                  placeholder="CVV"
+                />
+              </div>
+            </div>
+          )}
+
+          {method === "netbanking" && (
+            <div className="payment-form">
+              <select defaultValue="">
+                <option value="" disabled>
+                  Select Bank
+                </option>
+
+                <option>SBI</option>
+                <option>HDFC</option>
+                <option>ICICI</option>
+                <option>PNB</option>
+              </select>
+            </div>
+          )}
+
+          {method === "wallet" && (
+            <div className="payment-form">
+              <select defaultValue="">
+                <option value="" disabled>
+                  Select Wallet
+                </option>
+
+                <option>Paytm</option>
+                <option>PhonePe Wallet</option>
+                <option>Amazon Pay</option>
+              </select>
+            </div>
+          )}
         </div>
 
-    );
+        <div className="payment-right">
+          <h2>Fare Details</h2>
 
+          <div className="fare-card">
+            <div>
+              <span>Ticket Fare</span>
+              <span>₹{fare}</span>
+            </div>
+
+            <div>
+              <span>GST</span>
+              <span>₹{gst}</span>
+            </div>
+
+            <div>
+              <span>Convenience Fee</span>
+              <span>₹{convenienceFee}</span>
+            </div>
+
+            <hr />
+
+            <div className="total">
+              <span>Total</span>
+              <span>₹{total}</span>
+            </div>
+
+            <button
+              type="button"
+              className="pay-btn"
+              onClick={handlePayment}
+              disabled={loading}
+            >
+              {loading
+                ? "Processing..."
+                : `Pay ₹${total}`}
+            </button>
+
+            <p className="secure-text">
+              🔒 100% Secure Payment | SSL Encrypted | Safe & Trusted
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Payment;

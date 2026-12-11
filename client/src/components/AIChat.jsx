@@ -15,7 +15,7 @@ const token = localStorage.getItem("token");
 const [messages,setMessages]=useState([
 {
 sender:"ai",
-text:"👋 Hello! I am your Railway AI Assistant. How can I help you?"
+text:"👋 Hello ! this is Xero.2 ! I am your Railway AI Assistant. How can I help you?"
 }
 ]);
 
@@ -38,13 +38,13 @@ const cleanText = text
 .replace(/\[(.*?)\]\((.*?)\)/g,"$1")
 .replace(/•/g,"")
 .replace(/✅/g,"")
-.replace(/🚆/g,"Train")
-.replace(/🎫/g,"Ticket")
-.replace(/👤/g,"Profile")
+.replace(/🚆/g,"")
+.replace(/🎫/g,"")
+.replace(/👤/g,"")
 .replace(/😊/g,"")
-.replace(/👋/g,"Hello")
+.replace(/👋/g,"")
 
-.replace(/🚂/g,"steamengine");
+.replace(/🚂/g,"");
 const speech = new SpeechSynthesisUtterance(cleanText);
 
 speech.lang = "en-IN";

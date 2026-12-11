@@ -19,7 +19,7 @@ padding:110px 20px;
 display:flex;
 justify-content:center;
 align-items:center;
-/* background:linear-gradient(135deg,#dceeff,#edf5ff); */
+background:linear-gradient(135deg,#dceeff,#edf5ff);
 }
 
 .register-container{

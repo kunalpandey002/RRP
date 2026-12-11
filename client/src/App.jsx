@@ -22,7 +22,7 @@ function AppContent() {
 
   return (
     <>
-      <Background />
+      {/* <Background /> */}
 
       <Routes>
         <Route path="/" element={<Home />} />

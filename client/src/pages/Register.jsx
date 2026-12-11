@@ -4,227 +4,227 @@ import axios from "axios";
 import "../styles/Register.css";
 import Footer from "../components/footer/Footer";
 
-function Register(){
+function Register() {
 
-const navigate=useNavigate();
+    const navigate = useNavigate();
 
-const [formData,setFormData]=useState({
-fullName:"",
-email:"",
-phone:"",
-password:""
-});
+    const [formData, setFormData] = useState({
+        fullName: "",
+        email: "",
+        phone: "",
+        password: ""
+    });
 
-const handleChange=(e)=>{
-setFormData({
-...formData,
-[e.target.name]:e.target.value
-});
-};
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
 
-const handleSubmit=async(e)=>{
+    const handleSubmit = async (e) => {
 
-e.preventDefault();
+        e.preventDefault();
 
-try{
+        try {
 
-const res=await axios.post(
-"http://localhost:5000/api/auth/register",
-formData
-);
+            const res = await axios.post(
+                "http://localhost:5000/api/auth/register",
+                formData
+            );
 
-alert(res.data.message);
+            alert(res.data.message);
 
-setFormData({
-fullName:"",
-email:"",
-phone:"",
-password:""
-});
+            setFormData({
+                fullName: "",
+                email: "",
+                phone: "",
+                password: ""
+            });
 
-navigate("/login");
+            navigate("/login");
 
-}
+        }
 
-catch(error){
+        catch (error) {
 
-alert(
-error.response?.data?.message||
-"Registration Failed"
-);
+            alert(
+                error.response?.data?.message ||
+                "Registration Failed"
+            );
 
-}
+        }
 
-};
+    };
 
-return(
+    return (
 
-<>
+        <>
 
-<div className="register-page">
+            <div className="register-page">
 
-<div className="register-container">
+                <div className="register-container">
 
-<div className="register-left">
+                    <div className="register-left">
 
-<div className="left-top">
+                        <div className="left-top">
 
-<div className="logo-box">
-🚆
-</div>
+                            <div className="logo-box">
+                                🚆
+                            </div>
 
-<h1>
-Railway
-<span>Portal</span>
-</h1>
+                            <h1>
+                                Railway
+                                <span>Portal</span>
+                            </h1>
 
-<p>
-Create your railway account and enjoy secure ticket booking,
-live train status and a smooth travel experience across India.
-</p>
+                            <p>
+                                Create your railway account and enjoy secure ticket booking,
+                                live train status and a smooth travel experience across India.
+                            </p>
 
-</div>
+                        </div>
 
-<div className="color-dots">
+                        <div className="color-dots">
 
-<span className="blue"></span>
+                            <span className="blue"></span>
 
-<span className="cyan"></span>
+                            <span className="cyan"></span>
 
-<span className="orange"></span>
+                            <span className="orange"></span>
 
-</div>
+                        </div>
 
-<div className="left-bottom">
+                        <div className="left-bottom">
 
-<p>
-Already have an account?
-</p>
+                            <p>
+                                Already have an account?
+                            </p>
 
-<span
-onClick={()=>navigate("/login")}
->
-Login Now
-</span>
+                            <span
+                                onClick={() => navigate("/login")}
+                            >
+                                Login Now
+                            </span>
 
-</div>
+                        </div>
 
-</div>
+                    </div>
 
-<div className="register-right">
+                    <div className="register-right">
 
-<form
-className="register-form"
-onSubmit={handleSubmit}
->
+                        <form
+                            className="register-form"
+                            onSubmit={handleSubmit}
+                        >
 
-<h2>
-Create your account
-</h2>
+                            <h2>
+                                Create your account
+                            </h2>
 
-<div className="input-group">
+                            <div className="input-group">
 
-<label>Full Name</label>
+                                <label>Full Name</label>
 
-<input
-type="text"
-name="fullName"
-placeholder="Enter your full name"
-value={formData.fullName}
-onChange={handleChange}
-required
-/>
+                                <input
+                                    type="text"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    value={formData.fullName}
+                                    onChange={handleChange}
+                                    required
+                                />
 
-</div>
+                            </div>
 
-<div className="input-group">
+                            <div className="input-group">
 
-<label>Email Address</label>
+                                <label>Email Address</label>
 
-<input
-type="email"
-name="email"
-placeholder="Enter your email"
-value={formData.email}
-onChange={handleChange}
-required
-/>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                />
 
-</div>
+                            </div>
 
-<div className="input-group">
+                            <div className="input-group">
 
-<label>Phone Number</label>
+                                <label>Phone Number</label>
 
-<input
-type="text"
-name="phone"
-placeholder="Enter phone number"
-value={formData.phone}
-onChange={handleChange}
-required
-/>
+                                <input
+                                    type="text"
+                                    name="phone"
+                                    placeholder="Enter phone number"
+                                    value={formData.phone}
+                                    onChange={handleChange}
+                                    required
+                                />
 
-</div>
+                            </div>
 
-<div className="input-group">
+                            <div className="input-group">
 
-<label>Password</label>
+                                <label>Password</label>
 
-<input
-type="password"
-name="password"
-placeholder="Enter password"
-value={formData.password}
-onChange={handleChange}
-required
-/>
+                                <input
+                                    type="password"
+                                    name="password"
+                                    placeholder="Enter password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    required
+                                />
 
-</div>
+                            </div>
 
-<label className="terms">
+                            <label className="terms">
 
-<input
-type="checkbox"
-required
-/>
+                                <input
+                                    type="checkbox"
+                                    required
+                                />
 
-<span>
-I agree to Terms &
-Conditions
-</span>
+                                <span>
+                                    I agree to Terms &
+                                    Conditions
+                                </span>
 
-</label>
+                            </label>
 
-<button type="submit">
-REGISTER
-</button>
+                            <button type="submit">
+                                REGISTER
+                            </button>
 
-<div className="login-link">
+                            <div className="login-link">
 
-Already have an account?
+                                Already have an account?
 
-<span
-onClick={()=>navigate("/login")}
->
-Login
-</span>
+                                <span
+                                    onClick={() => navigate("/login")}
+                                >
+                                    Login
+                                </span>
 
-</div>
+                            </div>
 
-</form>
+                        </form>
 
-</div>
+                    </div>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-<Footer/>
+            <Footer />
 
-</>
+        </>
 
-);
+    );
 
 }
 
