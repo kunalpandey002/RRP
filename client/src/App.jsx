@@ -11,7 +11,7 @@ import SearchTrain from "./pages/SearchTrain";
 import BookTicket from "./pages/BookTicket";
 import MyBookings from "./pages/MyBookings";
 import AIChat from "./components/AIChat";
-import Preloader from "./components/Preloader";
+import Preloader from "./components/PreLoader";
 import Background from "./components/Background";
 import AIAssistant from "./pages/user/AIAssistant";
 import RailwayMap from "./pages/user/RailwayMap";
@@ -50,7 +50,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 3500);
+    }, 3800);
 
     return () => clearTimeout(timer);
   }, []);
