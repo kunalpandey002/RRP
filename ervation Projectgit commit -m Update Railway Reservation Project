@@ -1,0 +1,17 @@
+client/src/App.jsx
+client/src/assets/bridge.jpg
+client/src/assets/sky.jpg
+client/src/components/AIChat.jsx
+client/src/components/Payment.jsx
+client/src/components/navbar/Navbar.jsx
+client/src/pages/Home.jsx
+client/src/pages/Register.jsx
+client/src/pages/UserDashboard.jsx
+client/src/pages/train.png
+client/src/styles/BookTicket.css
+client/src/styles/Home.css
+client/src/styles/Register.css
+client/src/styles/SearchTrain.css
+client/src/styles/UserDashboard.css
+client/src/styles/login.css
+server/controllers/aiController.js
