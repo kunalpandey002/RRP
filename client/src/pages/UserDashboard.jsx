@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 // import TrainImage from "../pages/trains.png";
 import {
   FaSearch,

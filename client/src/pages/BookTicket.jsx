@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/BookTicket.css";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 
 function BookTicket() {
 

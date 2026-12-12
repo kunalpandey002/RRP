@@ -1,7 +1,7 @@
 import Navbar from "../components/navbar/Navbar";
 import "../styles/Home.css";
 import { useNavigate } from "react-router-dom";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 
 function Home() {
   const navigate = useNavigate();

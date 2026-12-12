@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../styles/login.css";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 import trainImage from "../assets/train.png";
 function Login() {
 

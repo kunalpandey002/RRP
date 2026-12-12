@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/Register.css";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 
 function Register() {
 

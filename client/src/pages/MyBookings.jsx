@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "../styles/MyBookings.css";
 import jsPDF from "jspdf";
-import Footer from "../components/footer/Footer";
+import Footer from "../components/footer/footer";
 
 function MyBookings() {
 
