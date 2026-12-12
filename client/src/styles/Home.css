@@ -16,21 +16,26 @@ overflow-x:hidden;
 
 /* HERO */
 
-.hero{
-    padding-top:90px;
-width:100%;
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:40px 20px;
-background:
-linear-gradient(rgba(0,28,70,.70),rgba(0,28,70,.70)),
-url("c:\Users\uniqu\OneDrive\Desktop\RPP\client\src\pages\train.png");
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
-background-attachment:fixed;
+.hero {
+    padding-top: 90px;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(
+            rgba(0,28,70,.70),
+            rgba(0,28,70,.70)
+        ),
+        url("/train.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .hero-content{
