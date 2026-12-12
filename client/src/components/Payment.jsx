@@ -37,7 +37,7 @@ function Payment() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/booking/create",
+        "https://rrp-z2yc.onrender.com/api/booking/create",
         {
           train: trainId,
           passengerName: bookingData.passengerName,

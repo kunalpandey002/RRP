@@ -17,7 +17,7 @@ import aiRoutes from"./routes/aiRoutes.js";
 
 
 
-console.log("OPENROUTER KEY:",process.env.OPENROUTER_API_KEY);
+// console.log("OPENROUTER KEY:",process.env.OPENROUTER_API_KEY);
 connectDB();
 
 const app = express();

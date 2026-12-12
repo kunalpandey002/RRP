@@ -17,7 +17,7 @@ function SearchTrain() {
         try {
 
             const res = await axios.get(
-                `http://localhost:5000/api/train/search?source=${source}&destination=${destination}`
+                `https://rrp-z2yc.onrender.com/api/train/search?source=${source}&destination=${destination}`
             );
 
             setTrains(res.data.trains);

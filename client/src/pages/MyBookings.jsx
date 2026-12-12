@@ -21,7 +21,7 @@ function MyBookings() {
             const token = localStorage.getItem("token");
 
             const res = await axios.get(
-                "http://localhost:5000/api/booking/my-bookings",
+                "https://rrp-z2yc.onrender.com/api/booking/my-bookings",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -45,7 +45,7 @@ function MyBookings() {
             const token = localStorage.getItem("token");
 
             const res = await axios.put(
-                `http://localhost:5000/api/booking/cancel/${id}`,
+                `https://rrp-z2yc.onrender.com/api/booking/cancel/${id}`,
                 {},
                 {
                     headers: {
