@@ -3,9 +3,19 @@ import dotenv from "dotenv";
 import cors from "cors";
 
 
-dotenv.config({path:"./.env"});
+// dotenv.config({path:"./.env"});
 
+dotenv.config();/
 
+console.log(
+  "OPENROUTER_API_KEY STATUS:",
+  process.env.OPENROUTER_API_KEY ? "LOADED" : "MISSING"
+);
+
+console.log(
+  "OPENROUTER_MODEL:",
+  process.env.OPENROUTER_MODEL || "openrouter/free"
+);
 import connectDB from "./config/database.js";
 import routes from "./routes/index.js";
 import authRoutes from "./routes/authRoutes.js";
