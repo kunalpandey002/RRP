@@ -8,6 +8,92 @@
   height: 100dvh;
   min-height: 420px;
   overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 72% 48%,
+      rgba(169, 130, 69, 0.09) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 25% 80%,
+      rgba(217, 184, 117, 0.035) 0%,
+      transparent 45%
+    ),
+    #08090c;
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.holo-loader.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.holo-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.holo-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.holo-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 70% 50%,
+      transparent 48%,
+      rgba(8, 9, 12, 0.42) 100%
+    );
+}
+
+.holo-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 80% 48%,
+    rgba(255, 244, 220, 0.9) 0%,
+    rgba(240, 217, 168, 0.42) 22%,
+    rgba(169, 130, 69, 0.16) 52%,
+    transparent 78%
+  );
+}
+
+@media (max-width: 600px) {
+  .holo-loader {
+    min-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-loader {
+    transition: none;
+  }
+}
+
+.holo-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 420px;
+  overflow: hidden;
   background: #02050f;
   isolation: isolate;
   opacity: 1;
@@ -44,12 +130,110 @@
   );
 }
 
+/* BRANDING OVERLAY */
+
+.holo-copy {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  z-index: 4;
+
+  width: min(90%, 650px);
+  text-align: center;
+
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  opacity: 0;
+  animation: holoTextReveal 3.15s ease forwards;
+}
+
+.holo-brand {
+  margin-bottom: 17px;
+  color: #d9b875;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+}
+
+.holo-brand span {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+}
+
+.holo-title {
+  color: #f4ead7;
+  font-size: clamp(23px, 4vw, 43px);
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.25;
+
+  text-shadow: 0 2px 25px rgba(217, 184, 117, 0.2);
+}
+
+.holo-subtitle {
+  margin-top: 7px;
+
+  color: #d9b875;
+  font-size: clamp(13px, 2vw, 20px);
+  font-weight: 400;
+  letter-spacing: 4px;
+}
+
+.holo-divider {
+  width: 48px;
+  height: 1px;
+  margin: 17px auto;
+
+  background: #d9b875;
+  opacity: 0.7;
+}
+
+.holo-loading {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.holo-loading-dots {
+  color: #d9b875;
+}
+
+/* TEXT APPEARANCE */
+
+@keyframes holoTextReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -5px);
+  }
+}
+
+/* ORIGINAL FLASH EFFECT */
+
 .holo-flash {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
   opacity: 0;
+
   background: radial-gradient(
     circle at 80% 48%,
     #ffffff 0,
@@ -59,14 +243,53 @@
   );
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
   .holo-loader {
     min-height: 100dvh;
+  }
+
+  .holo-copy {
+    top: 9%;
+    width: 94%;
+  }
+
+  .holo-brand {
+    margin-bottom: 13px;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .holo-title {
+    font-size: clamp(19px, 6vw, 27px);
+    letter-spacing: 1.5px;
+  }
+
+  .holo-subtitle {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .holo-divider {
+    margin: 13px auto;
+  }
+
+  .holo-loading {
+    font-size: 8px;
+    letter-spacing: 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .holo-loader {
     transition: none;
+  }
+
+  .holo-copy {
+    animation: none;
+    opacity: 1;
+    transform: translateX(-50%);
   }
 }

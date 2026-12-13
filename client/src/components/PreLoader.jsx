@@ -592,14 +592,43 @@ function Preloader() {
     };
   }, []);
 
-  return (
-    <div className="holo-loader" ref={wrapRef}>
-      <canvas ref={bgRef} className="holo-canvas"></canvas>
-      <canvas ref={fgRef} className="holo-canvas holo-foreground"></canvas>
-      <div className="holo-vignette"></div>
-      <div className="holo-flash" ref={flashRef}></div>
+ 
+return (
+  <div className="holo-loader" ref={wrapRef}>
+    <canvas ref={bgRef} className="holo-canvas"></canvas>
+
+    <canvas
+      ref={fgRef}
+      className="holo-canvas holo-foreground"
+    ></canvas>
+
+    <div className="holo-vignette"></div>
+
+    <div className="holo-copy">
+      <div className="holo-brand">
+        XERO.2 <span>RAILWAY</span>
+      </div>
+
+      <div className="holo-title">
+        BEYOND THE TRACKS.
+      </div>
+
+      <div className="holo-subtitle">
+        BEYOND EXPECTATIONS.
+      </div>
+
+      <div className="holo-divider"></div>
+
+      <div className="holo-loading">
+        INITIALIZING EXPERIENCE
+        <span className="holo-loading-dots">...</span>
+      </div>
     </div>
-  );
+
+    <div className="holo-flash" ref={flashRef}></div>
+  </div>
+);
+
 }
 
 export default Preloader;
